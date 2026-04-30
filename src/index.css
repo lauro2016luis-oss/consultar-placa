@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply text-gray-900 bg-gray-50;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .plate-font {
+    font-family: "Arial Black", Impact, sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+  }
+}
+
+@layer utilities {
+  .text-mercosul {
+    color: #003399;
+  }
+  .bg-mercosul {
+    background-color: #003399;
+  }
+  .border-mercosul {
+    border-color: #003399;
+  }
+  .bg-mercosul-light {
+    background-color: #0044BB;
+  }
+  .bg-premium {
+    background-color: #7C3AED;
+  }
+  .bg-accent {
+    background-color: #FFB800;
+  }
+  .text-accent {
+    color: #FFB800;
+  }
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #003399;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0044BB;
+}
+
+/* Animação de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
