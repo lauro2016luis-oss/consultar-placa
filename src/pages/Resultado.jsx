@@ -9,7 +9,6 @@ import { consultarPlaca } from '../utils/api'
 import { addToHistorico, getPremiumStatus, canConsult, incrementDailyCount } from '../utils/storage'
 import { isValidPlaca, displayPlaca } from '../utils/placaUtils'
 import PlacaVisual from '../components/PlacaVisual'
-import AdBanner from '../components/AdBanner'
 
 function StatusBadge({ ok, text, size = 'md' }) {
   const cls = ok
@@ -226,7 +225,6 @@ export default function Resultado() {
           </div>
         </div>
 
-        <AdBanner slot="leaderboard" />
 
         {/* Card Valor FIPE — só aparece quando a API retorna o dado */}
         {data.fipe && (
@@ -412,7 +410,6 @@ export default function Resultado() {
           </SectionCard>
         </div>
 
-        <AdBanner slot="rectangle" className="flex justify-center" />
 
         {/* Aviso importante */}
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex gap-3">

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { History, Search, Trash2, Clock, Car, ChevronRight, AlertTriangle, Crown, Zap } from 'lucide-react'
 import { getHistorico, removeFromHistorico, clearHistorico, getPremiumStatus } from '../utils/storage'
 import { displayPlaca } from '../utils/placaUtils'
-import AdBanner from '../components/AdBanner'
 
 function timeAgo(iso) {
   const diff = Date.now() - new Date(iso).getTime()
@@ -62,7 +61,6 @@ export default function Historico() {
           </p>
         </div>
 
-        <AdBanner slot="banner" />
 
         {historico.length > 0 && (
           <div className="flex gap-3 mb-4">

@@ -6,7 +6,6 @@ import {
 } from 'lucide-react'
 import { formatPlaca, isValidPlaca } from '../utils/placaUtils'
 import { canConsult, getPremiumStatus } from '../utils/storage'
-import AdBanner from '../components/AdBanner'
 import PlacaVisual from '../components/PlacaVisual'
 
 const FEATURES = [
@@ -146,7 +145,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AdBanner slot="leaderboard" />
 
       {/* O que você vai descobrir */}
       <section className="bg-white py-12 px-4">
@@ -171,7 +169,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AdBanner slot="banner" />
 
       {/* Por que consultar */}
       <section className="bg-gray-50 py-12 px-4">
