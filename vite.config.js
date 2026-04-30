@@ -23,16 +23,28 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
+        id: '/',
         name: 'ConsultaPlaca - Consulta de Veículos',
         short_name: 'ConsultaPlaca',
         description: 'Consulte informações completas de veículos pelo número da placa. Evite golpes na compra de veículos usados.',
         theme_color: '#003399',
-        background_color: '#FFFFFF',
+        background_color: '#003399',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
         start_url: '/',
+        lang: 'pt-BR',
+        dir: 'ltr',
         categories: ['utilities', 'automotive'],
+        screenshots: [
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: 'Tela inicial de consulta de placa'
+          }
+        ],
         icons: [
           {
             src: 'pwa-192x192.png',
@@ -48,7 +60,7 @@ export default defineConfig({
             src: 'pwa-512x512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable'
+            purpose: 'maskable'
           }
         ]
       },
