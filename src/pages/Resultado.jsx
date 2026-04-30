@@ -411,6 +411,56 @@ export default function Resultado() {
         </div>
 
 
+        {/* Upsell consulta completa */}
+        <div className="rounded-2xl overflow-hidden border-2 border-red-200" style={{ background: 'linear-gradient(135deg, #1a0a0a 0%, #7f1d1d 100%)' }}>
+          <div className="p-5">
+            {/* Topo */}
+            <div className="flex items-center gap-2 mb-3">
+              <span className="bg-red-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse">⚠️ ATENÇÃO</span>
+              <span className="text-red-300 text-xs font-semibold">Você pode estar correndo risco!</span>
+            </div>
+
+            <h3 className="text-white font-black text-xl mb-1 leading-tight">
+              Evite prejuízo com a<br />
+              <span className="text-yellow-400">consulta completa</span>
+            </h3>
+            <p className="text-red-200 text-sm mb-4">
+              O resultado acima é parcial. Acesse o relatório completo e proteja seu investimento:
+            </p>
+
+            {/* Itens */}
+            <div className="grid grid-cols-2 gap-2 mb-5">
+              {[
+                { icon: '🚨', text: 'Alertas de roubo e furto' },
+                { icon: '⚖️', text: 'Restrições judiciais' },
+                { icon: '💸', text: 'Multas e débitos pendentes' },
+                { icon: '🔨', text: 'Passagem por leilão' },
+                { icon: '👥', text: 'Histórico de proprietários' },
+                { icon: '📍', text: 'Município e estado' },
+              ].map(({ icon, text }) => (
+                <div key={text} className="flex items-center gap-2">
+                  <span className="text-base">{icon}</span>
+                  <span className="text-white/90 text-xs font-medium">{text}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <a
+                href="/planos"
+                className="w-full sm:w-auto flex-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black py-3.5 px-6 rounded-xl text-center text-lg transition-all shadow-xl active:scale-95"
+              >
+                🔍 Ver relatório completo
+              </a>
+              <div className="text-center sm:text-left">
+                <p className="text-white font-black text-2xl">R$ 49,90</p>
+                <p className="text-red-300 text-xs">acesso completo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Aviso importante */}
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex gap-3">
           <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
