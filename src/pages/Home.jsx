@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  Search, ShieldCheck, AlertTriangle, FileText, Gavel, RotateCcw, Wrench,
-  ChevronRight, Zap, CheckCircle, Crown
+  Search, ShieldCheck, AlertTriangle, FileText, Gavel, RotateCcw, Wrench
 } from 'lucide-react'
 import { formatPlaca, isValidPlaca } from '../utils/placaUtils'
-import { canConsult, getPremiumStatus } from '../utils/storage'
+import { canConsult } from '../utils/storage'
 import PlacaVisual from '../components/PlacaVisual'
 
 const FEATURES = [
@@ -28,7 +27,6 @@ export default function Home() {
   const [placa, setPlaca] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
-  const isPremium = getPremiumStatus()
 
   function handleChange(e) {
     const formatted = formatPlaca(e.target.value)
@@ -195,34 +193,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Planos CTA */}
-      {!isPremium && (
-        <section className="py-12 px-4" style={{ background: 'linear-gradient(135deg, #1a0a3e 0%, #7C3AED 100%)' }}>
-          <div className="max-w-3xl mx-auto text-center">
-            <Crown className="w-10 h-10 text-yellow-400 mx-auto mb-4" />
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
-              Sem anúncios por apenas <span className="text-yellow-400">R$9,90/mês</span>
-            </h2>
-            <p className="text-purple-200 mb-6">
-              Consultas ilimitadas, sem anúncios, histórico completo e acesso prioritário.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {['Consultas ilimitadas', 'Sem anúncios', 'Histórico completo', 'Suporte prioritário'].map(f => (
-                <span key={f} className="flex items-center gap-1.5 bg-white/10 text-white text-sm px-4 py-2 rounded-full">
-                  <CheckCircle className="w-4 h-4 text-green-400" /> {f}
-                </span>
-              ))}
-            </div>
-            <a
-              href="/planos"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-yellow-400 text-gray-900 font-black px-8 py-3 rounded-xl text-lg transition-colors shadow-xl"
-            >
-              <Zap className="w-5 h-5" /> Assinar Premium
-              <ChevronRight className="w-5 h-5" />
-            </a>
-          </div>
-        </section>
-      )}
     </div>
   )
 }
